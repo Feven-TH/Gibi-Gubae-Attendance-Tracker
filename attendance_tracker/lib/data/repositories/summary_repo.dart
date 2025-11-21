@@ -2,7 +2,7 @@ import 'package:hive/hive.dart';
 import '../../domain/models/summary.dart';
 
 class SummaryRepo {
-  final Box<Summary> _summaryBox = Hive.box<Summary>('summary');
+  Box<Summary> get _summaryBox => Hive.box<Summary>('summaries');
 
   // Save or update summary for a given day
   Future<void> saveSummary(Summary summary) async {

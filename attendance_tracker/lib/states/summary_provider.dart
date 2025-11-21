@@ -16,7 +16,7 @@ class SummaryProvider extends ChangeNotifier {
 
   SummaryProvider(this._summaryService);
 
-  void loadAllSummaries() {
+  void loadAllSummaries() async{
   _isLoading = true;
   notifyListeners();
 

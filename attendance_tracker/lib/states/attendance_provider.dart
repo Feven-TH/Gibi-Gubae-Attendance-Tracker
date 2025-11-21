@@ -37,16 +37,23 @@ class AttendanceProvider extends ChangeNotifier {
 
   // Mark attendance for a student
   Future<void> markAttendance(int studentKey, bool isPresent) async {
-    _isLoading = true;
-    notifyListeners();
+  _isLoading = true;
+  notifyListeners();
 
+  try {
     await _attendanceService.markAttendance(
       studentKey: studentKey,
       isPresent: isPresent,
     );
 
-    await loadAttendanceByDate(DateTime.now()); 
+    await loadAttendanceByDate(DateTime.now());
+  } catch (e) {
+    _isLoading = false;
+    notifyListeners();
+    rethrow;
   }
+}
+
 
   // Update attendance (e.g., absent -> present)
   Future<void> updateAttendance(Attendance attendance) async {

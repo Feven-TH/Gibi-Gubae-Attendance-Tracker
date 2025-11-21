@@ -27,21 +27,26 @@ class StudentProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  // Add a new student
-  Future<void> addStudent(Student student) async {
-    _isLoading = true;
-    notifyListeners();
+// Add a new student
+Future<int> addStudent(Student student) async {
+  _isLoading = true;
+  notifyListeners();
 
-    try {
-      await _studentService.addStudent(student);
-      await loadStudents(); 
-    } catch (e) {
-      rethrow;
-    }
+  try {
+    final int id = await _studentService.addStudent(student);
+
+    await loadStudents(); 
 
     _isLoading = false;
     notifyListeners();
+    
+    return id;
+  } catch (e) {
+    _isLoading = false;
+    notifyListeners();
+    rethrow;
   }
+}
 
   // Update a student
   Future<void> updateStudent(Student student) async {
